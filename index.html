@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NRL Round 25 — Panel Predictions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --night:#0a0e12;
+  --night2:#10161c;
+  --line:#26313a;
+  --flood:#f4f7f5;
+  --floodDim:#9fb0ac;
+  --gold:#f2b705;
+  --blood:#e2472d;
+  --win:#3ecf8e;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+
+body{
+  background:
+    radial-gradient(circle at 20% 0%, rgba(242,183,5,0.10), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(226,71,45,0.10), transparent 40%),
+    var(--night);
+  color:var(--flood);
+  font-family:'Inter',sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:40px 16px 60px;
+}
+
+.poster{
+  width:900px;
+  max-width:100%;
+  background:var(--night2);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+
+/* light-rig top bar */
+.rig{
+  height:6px;
+  width:100%;
+  background:repeating-linear-gradient(90deg, var(--gold) 0 26px, transparent 26px 52px);
+  opacity:0.85;
+}
+
+header{
+  padding:38px 44px 24px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.eyebrow{
+  font-family:'Oswald',sans-serif;
+  letter-spacing:0.35em;
+  font-size:12px;
+  color:var(--gold);
+  font-weight:600;
+  text-transform:uppercase;
+}
+h1{
+  font-family:'Archivo Black',sans-serif;
+  font-size:64px;
+  line-height:0.92;
+  letter-spacing:-0.01em;
+  margin-top:10px;
+  color:var(--flood);
+}
+h1 span{color:var(--blood);}
+.sub{
+  margin-top:14px;
+  font-family:'Oswald',sans-serif;
+  font-size:15px;
+  color:var(--floodDim);
+  letter-spacing:0.03em;
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+.sub b{color:var(--flood); font-weight:600;}
+
+.panel-credit{
+  margin-top:16px;
+  font-size:12.5px;
+  color:var(--floodDim);
+  line-height:1.55;
+  max-width:640px;
+}
+
+/* matches */
+.matches{padding:8px 44px 6px;}
+.match{
+  display:grid;
+  grid-template-columns:34px 1.15fr 128px 1.15fr 150px;
+  align-items:center;
+  gap:14px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.match:last-child{border-bottom:none;}
+
+.num{
+  font-family:'Oswald',sans-serif;
+  font-size:13px;
+  color:var(--gold);
+  font-weight:600;
+  align-self:start;
+  padding-top:4px;
+}
+
+.team-block{display:flex; flex-direction:column; gap:3px;}
+.vs{
+  text-align:center;
+  font-family:'Oswald',sans-serif;
+  font-size:12px;
+  letter-spacing:0.15em;
+  color:var(--floodDim);
+}
+.team{
+  font-family:'Oswald',sans-serif;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:0.01em;
+}
+.team.winner{color:var(--flood);}
+.team.loser{color:var(--floodDim); font-weight:400;}
+.meta{
+  font-size:11px;
+  color:var(--floodDim);
+  letter-spacing:0.02em;
+}
+
+.pred{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+.ft-margin{
+  font-family:'Archivo Black',sans-serif;
+  font-size:15px;
+  color:var(--flood);
+  text-align:right;
+}
+.ft-margin small{
+  display:block;
+  font-family:'Oswald',sans-serif;
+  font-size:10px;
+  color:var(--floodDim);
+  font-weight:500;
+  letter-spacing:0.1em;
+  margin-top:2px;
+}
+
+.conf-wrap{width:100%; display:flex; flex-direction:column; align-items:flex-end; gap:5px;}
+.conf-num{
+  font-family:'Oswald',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gold);
+}
+.conf-bar{
+  width:120px;
+  height:5px;
+  background:#1c252c;
+  position:relative;
+  overflow:hidden;
+}
+.conf-fill{
+  position:absolute; left:0; top:0; bottom:0;
+  background:linear-gradient(90deg, var(--blood), var(--gold));
+}
+
+.reason{
+  grid-column:2 / span 3;
+  font-size:12.5px;
+  color:var(--floodDim);
+  line-height:1.5;
+  margin-top:2px;
+  padding-right:10px;
+}
+
+/* footer summary */
+footer{
+  border-top:1px solid var(--line);
+  padding:28px 44px 36px;
+  background:linear-gradient(180deg, transparent, rgba(242,183,5,0.03));
+}
+.foot-title{
+  font-family:'Oswald',sans-serif;
+  font-size:12px;
+  letter-spacing:0.3em;
+  color:var(--gold);
+  font-weight:600;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.foot-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.foot-card{
+  border:1px solid var(--line);
+  padding:14px 16px;
+  background:rgba(255,255,255,0.015);
+}
+.foot-label{
+  font-family:'Oswald',sans-serif;
+  font-size:10.5px;
+  letter-spacing:0.08em;
+  color:var(--floodDim);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.foot-val{
+  font-family:'Archivo Black',sans-serif;
+  font-size:16px;
+  color:var(--flood);
+  line-height:1.15;
+}
+
+.bottom-note{
+  margin-top:24px;
+  font-size:11.5px;
+  color:var(--floodDim);
+  line-height:1.6;
+  border-top:1px dashed var(--line);
+  padding-top:16px;
+}
+
+@media (max-width:640px){
+  .poster{width:100%;}
+  h1{font-size:44px;}
+  .match{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .num{display:none;}
+  .pred{align-items:flex-start;}
+  .conf-wrap{align-items:flex-start;}
+  .conf-bar{width:100%;}
+  .reason{grid-column:1; padding-right:0;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  header, .matches, footer{padding-left:22px; padding-right:22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="rig"></div>
+  <header>
+    <div class="eyebrow">NRL &nbsp;·&nbsp; Telstra Premiership &nbsp;·&nbsp; 2026</div>
+    <h1>ROUND<br><span>25</span> PANEL</h1>
+    <div class="sub">
+      <div><b>20–23 August</b></div>
+      <div>8 matches</div>
+      <div>Bye: <b>Cowboys</b></div>
+    </div>
+    <div class="panel-credit">Predictions from a simulated panel — former player, premiership coach, analyst, statistician and bettor — reading form, team lists, injuries and head-to-head trends into finals-race matches.</div>
+    <div class="panel-credit" style="margin-top:8px; color:var(--gold);">Updated on late team lists: Harry Grant &amp; Jack Howarth back for Storm · Bradman Best &amp; Jacob Saifiti back for Knights · Tom Trbojevic back for Manly · Latrell Mitchell in the Souths reserves.</div>
+  </header>
+
+  <div class="matches">
+
+    <div class="match">
+      <div class="num">01</div>
+      <div class="team-block">
+        <div class="team loser">Storm</div>
+        <div class="vs">v</div>
+        <div class="team winner">Panthers</div>
+      </div>
+      <div class="meta">Thu · AAMI Park &nbsp;·&nbsp; Home: Storm</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team" style="font-size:16px; color:var(--flood);">Even</div>
+        <div class="meta">1–4 either way</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">1–12<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">54%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:54%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Updated: captain Harry Grant (hamstring) and Jack Howarth both back for Melbourne — turns this into a true toss-up. Isaah Yeo's absence still hurts Penrith. Genuine home-upset value here, closest match on the card.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">02</div>
+      <div class="team-block">
+        <div class="team winner">Raiders</div>
+        <div class="vs">v</div>
+        <div class="team loser">Broncos</div>
+      </div>
+      <div class="meta">Fri · GIO Stadium &nbsp;·&nbsp; Home: Raiders</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Raiders</div>
+        <div class="meta">by 5–8</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">13+<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">78%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:78%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Reece Walsh ruled out for the season is a huge blow for Brisbane. Josh Papalii's farewell home game adds emotional edge for Canberra.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">03</div>
+      <div class="team-block">
+        <div class="team winner">Dolphins</div>
+        <div class="vs">v</div>
+        <div class="team loser">Eels</div>
+      </div>
+      <div class="meta">Fri · Suncorp Stadium &nbsp;·&nbsp; Home: Dolphins</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Dolphins</div>
+        <div class="meta">by 9+</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">13+<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">82%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:82%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Dolphins' outside-back speed — Hammer, Isaako, Cobbo, Bostock — against an Eels defence that leaks in patches.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">04</div>
+      <div class="team-block">
+        <div class="team winner">Knights</div>
+        <div class="vs">v</div>
+        <div class="team loser">Sea Eagles</div>
+      </div>
+      <div class="meta">Sat · McDonald Jones Stadium &nbsp;·&nbsp; Home: Knights</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Knights</div>
+        <div class="meta">by 1–4</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">1–12<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">73%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:73%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Updated: Bradman Best and Jacob Saifiti both return for Newcastle, outweighing Tom Trbojevic's comeback for Manly. Home crowd tips the balance further.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">05</div>
+      <div class="team-block">
+        <div class="team loser">Rabbitohs</div>
+        <div class="vs">v</div>
+        <div class="team winner">Warriors</div>
+      </div>
+      <div class="meta">Sat · Accor Stadium &nbsp;·&nbsp; Home: Rabbitohs</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Warriors</div>
+        <div class="meta">by 1–4</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">1–12<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">60%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:60%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Updated: Latrell Mitchell named in the reserves, closing in on a return — a live bench X-factor, not a start. Trims the gap but Warriors still have the sharper roster and finals math to solve.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">06</div>
+      <div class="team-block">
+        <div class="team loser">Dragons</div>
+        <div class="vs">v</div>
+        <div class="team winner">Bulldogs</div>
+      </div>
+      <div class="meta">Sat · Allianz Stadium &nbsp;·&nbsp; Home: Dragons</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Bulldogs</div>
+        <div class="meta">by 5–8</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">13+<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">71%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:71%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Canterbury's finals push against a Dragons side that owns the competition's worst record this season — no home ground makes up that gap. Breaks the "home team wins" pattern.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">07</div>
+      <div class="team-block">
+        <div class="team loser">Titans</div>
+        <div class="vs">v</div>
+        <div class="team winner">Sharks</div>
+      </div>
+      <div class="meta">Sun · Cbus Super Stadium &nbsp;·&nbsp; Home: Titans</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Sharks</div>
+        <div class="meta">by 5–8</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">13+<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">74%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:74%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Brutal head-to-head trend — Cronulla have hung 44-0 and 54-point scores on the Titans recently. Fonua-Blake's return strengthens the pack. Also breaks the "home team wins" pattern.</div>
+    </div>
+
+    <div class="match">
+      <div class="num">08</div>
+      <div class="team-block">
+        <div class="team winner">Roosters</div>
+        <div class="vs">v</div>
+        <div class="team loser">Tigers</div>
+      </div>
+      <div class="meta">Sun · Allianz Stadium &nbsp;·&nbsp; Home: Roosters</div>
+      <div class="team-block" style="align-items:flex-end; text-align:right;">
+        <div class="meta">HT Leader</div>
+        <div class="team winner" style="font-size:16px;">Roosters</div>
+        <div class="meta">by 9+</div>
+      </div>
+      <div class="pred">
+        <div class="ft-margin">13+<small>WINNING MARGIN</small></div>
+        <div class="conf-wrap">
+          <div class="conf-num">88%</div>
+          <div class="conf-bar"><div class="conf-fill" style="width:88%;"></div></div>
+        </div>
+      </div>
+      <div class="reason">Sydney just beat Penrith and put 82 on the Cowboys. Wests are 14th, injury-hit and out of answers — the biggest mismatch of the round.</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="foot-title">Round Summary</div>
+    <div class="foot-grid">
+      <div class="foot-card">
+        <div class="foot-label">Best Bet</div>
+        <div class="foot-val">Roosters 13+</div>
+      </div>
+      <div class="foot-card">
+        <div class="foot-label">Closest Match</div>
+        <div class="foot-val">Storm v Panthers</div>
+      </div>
+      <div class="foot-card">
+        <div class="foot-label">Biggest Margin</div>
+        <div class="foot-val">Roosters d. Tigers</div>
+      </div>
+      <div class="foot-card">
+        <div class="foot-label">Home Teams Winning</div>
+        <div class="foot-val">5 of 8</div>
+      </div>
+    </div>
+    <div class="bottom-note">Revised on the latest confirmed team lists (Grant, Howarth, Best, Saifiti, Trbojevic, Mitchell) plus earlier news (Walsh, Yeo, Smithies, Fonua-Blake) and market pricing. Home ground favours 5 of 8 sides this round — Dragons and Titans are the two where team-quality gaps override it. Referee appointments and matchday weather still weren't available — treat Storm–Panthers as the one call held loosest. For entertainment purposes; not betting advice. 18+ gamble responsibly.</div>
+  </footer>
+</div>
+
+</body>
+</html>
